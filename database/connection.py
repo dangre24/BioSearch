@@ -45,3 +45,19 @@ def init_db():
     from database import models
 
     Base.metadata.create_all(bind=engine)
+
+
+class VisitorSessions:
+    """Resolve the current visitor at call time, never in a cached module global."""
+
+    def __call__(self):
+        from demo import workspace
+        return workspace()()
+
+    def begin(self):
+        from demo import workspace
+        return workspace().begin()
+
+
+if DEMO_MODE:
+    SessionLocal = VisitorSessions()

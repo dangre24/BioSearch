@@ -4,7 +4,10 @@ import streamlit as st
 from sqlalchemy.exc import SQLAlchemyError
 
 from database import operations
-from services import collection
+from services import collection, settings
+
+LIMIT = 25 if settings.DEMO_MODE else 100
+QUERY_LENGTH = 500 if settings.DEMO_MODE else None
 
 
 def render_topics():
@@ -15,8 +18,8 @@ def render_topics():
 
     with st.form("new_topic"):
         name = st.text_input("Topic name", max_chars=100, placeholder="Breast cancer genetics")
-        query = st.text_area("PubMed query", placeholder="BRCA1 AND breast cancer")
-        limit = st.number_input("Maximum publications", min_value=1, max_value=100, value=20)
+        query = st.text_area("PubMed query", max_chars=QUERY_LENGTH, placeholder="BRCA1 AND breast cancer")
+        limit = st.number_input("Maximum publications", min_value=1, max_value=LIMIT, value=20)
         submitted = st.form_submit_button("Save Topic", type="primary")
 
     if submitted:
@@ -68,8 +71,8 @@ def manage_topic(topic):
     with st.expander("Manage topic"):
         with st.form(f"edit_{topic_id}"):
             name = st.text_input("Name", topic["name"], max_chars=100)
-            query = st.text_area("Query", topic["query"])
-            limit = st.number_input("Result limit", 1, 100, topic["max_results"])
+            query = st.text_area("Query", topic["query"], max_chars=QUERY_LENGTH)
+            limit = st.number_input("Result limit", 1, LIMIT, topic["max_results"])
             save = st.form_submit_button("Save changes")
 
         with st.form(f"delete_{topic_id}", clear_on_submit=True):

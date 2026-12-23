@@ -4,14 +4,18 @@ import pandas as pd
 import streamlit as st
 from sqlalchemy.exc import SQLAlchemyError
 
-from services import collection
+from services import collection, settings
 
 
 def render_collection():
     st.header("Collection Monitor")
     st.caption("All saved topics · Times in UTC")
     try:
-        _dashboard()
+        if settings.DEMO_MODE:
+            st.caption("Manual runs from Saved Topics appear here. Scheduling is local only.")
+        else:
+            _dashboard()
+        _activity()
     except SQLAlchemyError:
         st.error("Could not access the collection database. Check your database connection.")
 
@@ -37,6 +41,9 @@ def _dashboard():
         st.caption("Scheduled searches use PubMed entry dates. The result limit may omit matches.")
     if checked:
         st.caption(f"Last schedule check: {checked:%Y-%m-%d %H:%M:%S} UTC")
+
+
+def _activity():
     st.button("Refresh activity")
     rows = collection.recent_runs()
     st.subheader("Recent activity")

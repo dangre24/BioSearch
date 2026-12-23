@@ -9,7 +9,7 @@ DATABASE_URL=sqlite:///:memory: python -m pytest -q
 BIOSEARCH_DEMO=1 python -m streamlit run app.py --server.maxUploadSize=1
 ```
 
-Set the demo flag in the process environment before startup. Demo mode skips dotenv, ignores database overrides and limits navigation to Custom Sequence Analysis and Analytics. Render also triggers this mode automatically. Select Analyze Sequence to see 18 residues. Analytics should show six fictional papers and three journals. Use public examples only. Uploaded data travels to the server and session results are temporary.
+Set the demo flag in the process environment before startup. Demo mode skips dotenv and ignores database overrides. Render also triggers this mode automatically. Each session has its own in-memory SQLite database. Visit Research Search and run a keyword search. Verify Analytics reflects those papers and a separate private browser starts empty. Select Custom Sequence Analysis and analyze the example to see 18 residues. Use public examples only. Uploaded data travels to the server. Refreshing can clear your session.
 
 ## GitHub release
 

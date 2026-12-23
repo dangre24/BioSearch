@@ -2,7 +2,16 @@
 
 BioSearch is a local Streamlit application for exploring biomedical literature and analyzing protein sequences. You can build a collection of PubMed papers, explore publication trends, and compare UniProt annotations with properties calculated from the amino acid sequence.
 
-**Project status** — [Phase 9 deployment guide](DEPLOYMENT.md) · Public demo prepared locally. GitHub CI and live deployment await verification. Local collection schedules default to Off.
+[Open BioSearch](https://biosearch-demo.onrender.com) · [Deployment guide](DEPLOYMENT.md) · [Automated checks](https://github.com/dangre24/BioSearch/actions)
+
+## Try the public workspace
+
+1. Search for `BRCA1 AND breast cancer` in Research Search. Public searches use [Europe PMC](https://europepmc.org/) restricted to PubMed records. Search syntax and rankings can differ from NCBI.
+2. Explore the results in Analytics, Search History and Database. Download the papers you want to keep before refreshing.
+3. Save and run a query in Saved Topics. Collection Monitor shows your manual attempts. Recurring collection requires the local app.
+4. In Protein Explorer, search for `accession:P04637` or try Custom Sequence Analysis below.
+
+The public app limits each search to 25 results. Each browser session has a separate temporary library. Use public data only. Literature and protein queries go to Europe PMC and UniProt respectively. Local installations retain SQLite storage and use NCBI directly.
 
 ## Try a protein analysis
 
@@ -137,7 +146,7 @@ The suite covers retrieval with mocked responses, database operations, analytics
 | 6 | Protein sequence analysis and downloadable reports | Complete |
 | 7 | Search history, dataset management, and scheduled collection | Complete locally |
 | 8 | Reliability, integration tests, and API error handling | Complete locally |
-| 9 | GitHub Actions and public deployment | Configured locally |
+| 9 | GitHub Actions and public deployment | Published |
 | 10 | Portfolio documentation, screenshots, and examples | In progress |
 
 ## Data sources and software

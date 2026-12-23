@@ -1,10 +1,10 @@
 # BioSearch project status
 
-Phase 9 prepared locally · Development branch `main`
+Phase 9 public release · Development branch `main`
 
 ## Resume here
 
-Follow [DEPLOYMENT.md](DEPLOYMENT.md) for publication approval, GitHub CI and Render verification. Scheduling remains opt-in. Run a live PubMed and UniProt smoke test before release.
+Use [DEPLOYMENT.md](DEPLOYMENT.md) to check each deployment. Scheduling remains opt-in. Run a live PubMed and UniProt smoke test before release.
 
 ## Milestones
 
@@ -18,7 +18,7 @@ Follow [DEPLOYMENT.md](DEPLOYMENT.md) for publication approval, GitHub CI and Re
 | 6 | Complete | Shared analysis dashboard for UniProt, pasted sequences, and single-record FASTA uploads |
 | 7 | Complete locally | Search history, library, reusable topics, batch and recurring collection, monitoring |
 | 8 | Complete locally | Bounded API retries, safe error reporting, cache limits, validation and atomic search storage |
-| 9 | Prepared locally | Offline demo, release checks, GitHub Actions and Render Blueprint |
+| 9 | Published | Temporary visitor workspaces, release checks, GitHub Actions and Render Blueprint |
 
 ## Phase 6 implementation
 

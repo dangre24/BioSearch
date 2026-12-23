@@ -9,7 +9,7 @@ from database import operations
 from database.models import (
     CollectionRun, CollectionSchedule, Publication, SearchHistory, SearchPublication,
 )
-from services import pubmed
+from services import pubmed, settings
 
 
 def utc_now():
@@ -104,8 +104,12 @@ def collect(topic, mode="Manual", since=None):
 
     stage = "PubMed retrieval"
     try:
-        ids = pubmed.search_pubmed(query=query, max_results=limit)
-        papers = pubmed.fetch_pubmed_details(ids) if ids else []
+        if settings.DEMO_MODE:
+            from demo import search_records
+            ids, papers = search_records(query, limit)
+        else:
+            ids = pubmed.search_pubmed(query=query, max_results=limit)
+            papers = pubmed.fetch_pubmed_details(ids) if ids else []
         if papers:
             stage = "Database storage"
             return store_results(query, limit, ids, papers, run_id)

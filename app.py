@@ -6,7 +6,7 @@ import pandas as pd
 
 from services.uniprot import search_uniprot
 from services.settings import CACHE_SECONDS, DEMO_MODE
-from demo import example_publications
+from demo import search_records
 from services.http_client import ServiceError
 from services.collection import store_results
 from sqlalchemy.exc import SQLAlchemyError
@@ -298,13 +298,13 @@ st.sidebar.title("BioSearch")
 
 if DEMO_MODE:
     st.info(
-        "Public demo · Analytics uses fictional data. Try the sample protein "
-        "or enter public data only. Results are temporary."
+        "Your library, topics and history last for this session. Download your work before "
+        "refreshing. Use public data only. Searches go to Europe PMC or UniProt."
     )
 
 page = st.sidebar.radio(
     "Navigation",
-    ["Custom Sequence Analysis", "Analytics"] if DEMO_MODE else [
+    [
         "Research Search",
         "Analytics",
         "Search History",
@@ -325,7 +325,8 @@ if page == "Research Search":
 
     col1, col2 = st.columns(2)
 
-    col1.metric(
+    stored = col1.empty()
+    stored.metric(
         "Stored Publications",
         count_publications()
     )
@@ -335,15 +336,18 @@ if page == "Research Search":
         1
     )
 
+    if DEMO_MODE:
+        st.caption("Search PubMed records via Europe PMC. Use keywords and AND / OR. "
+                   "Europe PMC syntax and ranking differ from NCBI PubMed.")
     query = st.text_input(
-        "Enter a research topic",
+        "Enter a research topic", max_chars=500 if DEMO_MODE else None,
         placeholder="Example: BRCA1 breast cancer"
     )
 
     max_results = st.slider(
         "Maximum Publications",
         min_value=1,
-        max_value=100,
+        max_value=25 if DEMO_MODE else 100,
         value=20,
         step=1
     )
@@ -362,16 +366,16 @@ if page == "Research Search":
 
                 with st.spinner("Searching PubMed..."):
 
-                    pmids = search_pubmed(
-                        query=query,
-                        max_results=max_results
-                    )
-
-                    publications = fetch_pubmed_details(pmids)
+                    if DEMO_MODE:
+                        pmids, publications = search_records(query, max_results)
+                    else:
+                        pmids = search_pubmed(query=query, max_results=max_results)
+                        publications = fetch_pubmed_details(pmids)
 
                     if publications:
 
                         store_results(query, max_results, pmids, publications)
+                        stored.metric("Stored Publications", count_publications())
                         if set(pmids) != {p["pmid"] for p in publications}:
                             st.warning("Some matching PMIDs had no article details.")
 
@@ -612,12 +616,11 @@ elif page == "Analytics":
     st.header("Research Analytics")
 
     st.write(
-        "Explore six fictional publication records." if DEMO_MODE else
         "Analyze scientific literature collected "
         "in the BioSearch database."
     )
 
-    publications = example_publications() if DEMO_MODE else get_all_publications()
+    publications = get_all_publications()
 
     if not publications:
 
@@ -710,6 +713,7 @@ elif page == "Protein Explorer":
     protein_query = st.text_input(
         "Enter a protein name, gene, or UniProt accession",
         placeholder="BRCA1, TP53, DNMT3A",
+        max_chars=500 if DEMO_MODE else None,
         key="protein_query"
     )
 
@@ -719,7 +723,7 @@ elif page == "Protein Explorer":
         protein_limit = st.slider(
             "Maximum Proteins",
             min_value=1,
-            max_value=100,
+            max_value=25 if DEMO_MODE else 100,
             value=10,
             step=1
         )
