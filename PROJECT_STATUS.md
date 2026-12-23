@@ -1,6 +1,6 @@
 # BioSearch project status
 
-Phase 9 public release · Development branch `main`
+Phase 10 portfolio release · Development branch `main`
 
 ## Resume here
 
@@ -19,6 +19,7 @@ Use [DEPLOYMENT.md](DEPLOYMENT.md) to check each deployment. Scheduling remains 
 | 7 | Complete locally | Search history, library, reusable topics, batch and recurring collection, monitoring |
 | 8 | Complete locally | Bounded API retries, safe error reporting, cache limits, validation and atomic search storage |
 | 9 | Published | Temporary visitor workspaces, release checks, GitHub Actions and Render Blueprint |
+| 10 | Complete | Portfolio README, architecture, screenshots, examples and references |
 
 ## Phase 6 implementation
 
@@ -50,7 +51,6 @@ For a manual smoke test, analyze `MKWVTFISLLFLFSSAYS` as plain text and as one F
 - Collection uses bounded, relevance-ranked entry-date windows. See README.md for operating limits. No background service is automatically installed.
 - Local research data and credentials must stay out of Git. Preserve the existing SQLite database during development.
 
-## Next milestones
+## Future work
 
-1. **Phase 9** — Verify remote CI and public demo after approval. Personal storage remains local.
-2. **Phase 10** — Complete portfolio documentation with screenshots, reproducible examples, and scientific references.
+See the [development roadmap](README.md#future-development) for proposed follow-up work.
