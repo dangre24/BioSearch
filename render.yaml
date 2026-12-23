@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: biosearch-demo
+    runtime: python
+    plan: free
+    buildCommand: python -m pip install -r requirements.txt && python -m pip check
+    startCommand: >-
+      python -m streamlit run app.py --server.address=0.0.0.0 --server.port=$PORT
+      --server.headless=true --browser.gatherUsageStats=false
+      --client.showErrorDetails=none --server.maxUploadSize=1
+    healthCheckPath: /_stcore/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.4"
+      - key: BIOSEARCH_DEMO
+        value: "1"

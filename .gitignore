@@ -1,0 +1,41 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Generated research data
+data/*.csv
+data/*.json
+
+# Local databases
+*.db
+*.sqlite3
+
+# macOS files
+.DS_Store
+
+# IDE settings
+.vscode/
+
+# Streamlit agent skills
+.agents/skills/developing-with-streamlit
+
+# Private data and deployment credentials
+data/
+.streamlit/secrets.toml
+*.db-*
+*.sqlite*
+*.pem
+*.key
+*.log
+*.fasta
+*.faa
